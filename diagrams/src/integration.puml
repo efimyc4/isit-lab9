@@ -1,0 +1,14 @@
+@startuml
+!pragma layout smetana
+left to right direction
+title Интеграция компонентов системы посещаемости
+component "Браузер\nHTML, JavaScript" as client
+component "PHP\nRouter и проверка токена" as router
+component "Контроллеры\nВход и посещаемость" as controllers
+component "Репозитории\nПодготовленные запросы PDO" as repo
+database "PostgreSQL\nзанятия, студенты, отметки, токены" as pg
+client --> router : HTTP и JSON
+router --> controllers : авторизация, маршрут
+controllers --> repo : данные и фильтры
+repo --> pg : SQL через PDO
+@enduml
