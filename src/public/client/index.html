@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учёт посещаемости студентов</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Учёт посещаемости студентов</h1>
+    <section id="login-screen" class="card">
+      <h2>Вход в систему</h2>
+      <form id="login-form">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="primary" type="submit">Войти</button>
+      </form>
+      <p class="error" id="login-error" role="alert"></p>
+      <p>Учебные аккаунты с паролем 123456</p>
+      <ul>
+        <li>admin@example.com — администратор</li>
+        <li>teacher1@example.com — преподаватель</li>
+        <li>student1@example.com — студент</li>
+      </ul>
+    </section>
+    <section id="main-screen" hidden>
+      <div class="card session">
+        <span id="session-user"></span>
+        <button id="logout" type="button">Выйти</button>
+      </div>
+      <section id="editor" class="card" hidden>
+        <h2 id="editor-title">Новая отметка</h2>
+        <form id="mark-form">
+          <label for="lesson">Занятие</label>
+          <select id="lesson" required></select>
+          <label for="student">Студент</label>
+          <select id="student" required></select>
+          <label for="mark-status">Статус отметки</label>
+          <select id="mark-status" required>
+            <option value="present">Присутствовал</option>
+            <option value="absent">Пропустил</option>
+            <option value="late">Опоздал</option>
+            <option value="excused">Уважительная причина</option>
+          </select>
+          <label for="note">Комментарий</label>
+          <input id="note" maxlength="200">
+          <button id="save" class="primary" type="submit">Сохранить отметку</button>
+          <button id="cancel" type="button" hidden>Отменить правку</button>
+        </form>
+        <p id="mark-error" class="error" role="alert"></p>
+      </section>
+      <section class="card">
+        <h2 id="list-title">Журнал посещаемости</h2>
+        <form id="filters" class="toolbar">
+          <div>
+            <label for="search">Поиск по дисциплине или студенту</label>
+            <input id="search" maxlength="120">
+          </div>
+          <div>
+            <label for="status-filter">Фильтр по статусу</label>
+            <select id="status-filter">
+              <option value="">Все статусы</option>
+              <option value="present">Присутствовал</option>
+              <option value="absent">Пропустил</option>
+              <option value="late">Опоздал</option>
+              <option value="excused">Уважительная причина</option>
+            </select>
+          </div>
+          <button class="primary" type="submit">Обновить</button>
+        </form>
+        <p id="list-message" role="status"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Занятие</th><th>Дата</th><th>Группа</th><th>Студент</th><th>Статус</th><th>Комментарий</th><th id="actions-heading" scope="col">Действия</th></tr>
+            </thead>
+            <tbody id="marks"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
