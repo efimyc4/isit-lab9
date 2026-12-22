@@ -1,0 +1,24 @@
+@startuml
+title Вход и работа с журналом
+actor Пользователь as U
+participant "Клиент JavaScript" as C
+participant "PHP API" as A
+database PostgreSQL as P
+U -> C : Вводит email и пароль
+C -> A : POST /api/auth/login
+A -> P : Найти пользователя по email
+P --> A : Роль и хеш пароля
+A -> A : password_verify()
+alt Пароль подходит
+  A -> P : Записать SHA-256 токена и срок
+  A --> C : 200, токен и роль
+  C -> A : GET /api/attendance или /api/me/attendance\nAuthorization: Bearer
+  A -> P : Проверить токен и выбрать доступные строки
+  P --> A : Данные журнала
+  A --> C : 200, JSON
+  C --> U : Показать таблицу
+else Пароль неверный
+  A --> C : 401
+  C --> U : Показать ошибку входа
+end
+@enduml
